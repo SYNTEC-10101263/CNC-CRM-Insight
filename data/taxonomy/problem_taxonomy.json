@@ -1,0 +1,642 @@
+{
+  "metadata": {
+    "version": "1.1",
+    "generated_from_response_files": "2025-01 to 2025-12, 2026-01 to 2026-03",
+    "total_records_analyzed": 1200,
+    "total_unique_problems_after_normalization": 58,
+    "last_updated": "2026-05-06",
+    "revision_notes": "v1.1: added synonyms from 2025-07 to 2025-12 and 2026-03 response review; promoted prob_007 to Tier 2; added 13 new terms (波浪紋, 接刀痕, 明暗紋, 凹坑, 斷絲錐, 進刀痕, 撞機 controlled list update, etc.)"
+  },
+  "normalization_rules": {
+    "simplified_traditional_unification": "竖纹→豎紋, 圈纹→圈紋, etc.",
+    "synonym_consolidation": "尺寸異常/尺寸偏差/尺寸偶發不良→尺寸不良",
+    "compound_terms": "Keep as-is (堵轉/警報 treated as single entry)"
+  },
+  "categories": {
+    "surface_finish": {
+      "category_name": "表面品質缺陷",
+      "category_pct": "38%",
+      "items": [
+        {
+          "id": "prob_001",
+          "canonical": "豎紋",
+          "frequency": 184,
+          "frequency_pct": "9.5%",
+          "synonyms": ["竪紋", "竖纹", "不規律豎紋", "均勻豎紋", "均勻竪紋", "中央豎紋", "中央竖纹"],
+          "_synonym_update": "v1.1: added 均勻竪紋(3), 中央豎紋(3), 中央竖纹(2) from 2507-2512+2603 review",
+          "description": "垂直方向的規則或不規則紋路",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機", "車床"]
+        },
+        {
+          "id": "prob_002",
+          "canonical": "拉絲紋",
+          "frequency": 58,
+          "frequency_pct": "4.8%",
+          "synonyms": ["拉丝纹"],
+          "description": "進給方向產生的連續拖曳紋路",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_003",
+          "canonical": "圈紋",
+          "frequency": 35,
+          "frequency_pct": "2.9%",
+          "synonyms": ["圈纹", "圈印", "底面圈紋"],
+          "description": "旋轉進給產生的環形紋路",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_004",
+          "canonical": "換向紋",
+          "frequency": 106,
+          "frequency_pct": "5.5%",
+          "synonyms": ["换向纹", "換向痕", "换向痕", "換向NG", "換向處紋路", "換向紋路", "转角刀纹"],
+          "_synonym_update": "v1.1: added 转角刀纹(3) from 2507-2512 review",
+          "description": "X/Y/Z軸換向時留下的紋路或痕跡",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_005",
+          "canonical": "拐角刀痕",
+          "frequency": 45,
+          "frequency_pct": "3.8%",
+          "synonyms": ["拐角現象", "尖角現象"],
+          "description": "圓弧與直線交接處或內角處的刀痕或缺陷",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_006",
+          "canonical": "刀紋",
+          "frequency": 32,
+          "frequency_pct": "2.7%",
+          "synonyms": ["刀纹", "過深刀紋"],
+          "description": "刀具進給留下的明顯紋路或痕跡",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_007",
+          "canonical": "象限紋",
+          "frequency": 27,
+          "frequency_pct": "1.4%",
+          "synonyms": ["象限點", "象限痕", "象限纹"],
+          "description": "多軸加工四象限邊界產生的表面缺陷（含象限點突起）",
+          "tier": 2,
+          "_tier_update": "v1.1: promoted Tier 3→2 (象限點 11次, 象限痕 7次, 象限紋 5次 = 23次合計 from 2507-2512+2603)",
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "prob_008",
+          "canonical": "圓弧紋路",
+          "frequency": 38,
+          "frequency_pct": "3.2%",
+          "synonyms": ["直線接圓弧紋路", "直线圆弧接刀不好", "圆弧过切"],
+          "description": "圓弧面加工產生的規則或不規則紋路",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_009",
+          "canonical": "光潔度不良",
+          "frequency": 11,
+          "frequency_pct": "0.9%",
+          "synonyms": ["光洁度不佳", "表面不光亮", "光潔度差"],
+          "description": "表面粗糙度或光澤度超出規格",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機", "雷射"]
+        },
+        {
+          "id": "prob_010",
+          "canonical": "均勻性不良",
+          "frequency": 8,
+          "frequency_pct": "0.7%",
+          "synonyms": [],
+          "description": "表面品質不均勻，部分區域品質差異大",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_011",
+          "canonical": "台階刀痕",
+          "frequency": 23,
+          "frequency_pct": "1.2%",
+          "synonyms": ["台階", "台阶（尺寸不良）"],
+          "description": "分層加工產生的階梯狀刀痕（亦含因台階導致的尺寸不良）",
+          "tier": 2,
+          "_synonym_update": "v1.1: added 台階(5), 台阶（尺寸不良）(3) from 2507-2512 review",
+          "machine_types": ["CNC銑", "五軸機"]
+        }
+      ]
+    },
+    "precision_size": {
+      "category_name": "精度/尺寸缺陷",
+      "category_pct": "16%",
+      "items": [
+        {
+          "id": "prob_101",
+          "canonical": "尺寸不良",
+          "frequency": 221,
+          "frequency_pct": "11.4%",
+          "synonyms": ["尺寸異常", "尺寸偏差", "尺寸偶發不良", "尺寸超差", "尺寸不穩", "尺寸誤差", "超差", "通規不通", "尺寸不穩定", "尺寸偶發偏差過大", "尺寸不稳定"],
+          "_synonym_update": "v1.1: added 尺寸不穩定(6), 尺寸偶發偏差過大(2), 尺寸不稳定(2) from 2507-2512+2603 review",
+          "description": "尺寸超出公差範圍",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機", "車床", "鑽孔機"]
+        },
+        {
+          "id": "prob_102",
+          "canonical": "過切",
+          "frequency": 85,
+          "frequency_pct": "7.1%",
+          "synonyms": ["过切", "銣不到"],
+          "description": "刀具切入過深，超過預期深度",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_103",
+          "canonical": "精度不良",
+          "frequency": 21,
+          "frequency_pct": "1.1%",
+          "synonyms": ["精度差", "精度誤差", "精度超差", "精度不良", "垂直度问题"],
+          "_synonym_update": "v1.1: 精度差(11) high freq confirmed from 2507-2512; added 垂直度问题(2)",
+          "description": "加工精度不符要求（含幾何公差）",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_104",
+          "canonical": "真圓度不良",
+          "frequency": 17,
+          "frequency_pct": "0.9%",
+          "synonyms": ["圓度不良", "圓度誤差", "铣圆不圆", "圆度误差"],
+          "description": "圓形特徵的圓度精度超差（含銑圓不圓、橢圓等）",
+          "tier": 2,
+          "_tier_update": "v1.1: promoted Tier 3→2; added synonyms 圓度不良(11), 铣圆不圆(4), 圆度误差(2) from 2507-2512+2603 review",
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_105",
+          "canonical": "歪斜",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "零件傾斜或相對位置誤差",
+          "tier": 3,
+          "machine_types": ["組裝", "加工"]
+        }
+      ]
+    },
+    "motion_mechanical": {
+      "category_name": "運動/機械缺陷",
+      "category_pct": "15%",
+      "items": [
+        {
+          "id": "prob_201",
+          "canonical": "振動",
+          "frequency": 118,
+          "frequency_pct": "6.1%",
+          "synonyms": ["振紋", "震動", "震刀紋", "機台振動", "振動/共振", "震紋", "振刀紋", "震刀", "振刀", "抖動", "机台抖动", "震盪紋", "振刀纹", "震纹", "震纹（震刀纹）"],
+          "_synonym_update": "v1.1: added 震紋(12), 振刀紋(2), 震刀(4), 振刀(2), 抖動(4), 机台抖动(2), 震盪紋(1), 振刀纹(4), 震纹(4) from 2507-2512+2603 review",
+          "description": "機台或刀具產生的振動，導致表面品質缺陷",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_202",
+          "canonical": "撞刀",
+          "frequency": 42,
+          "frequency_pct": "3.5%",
+          "synonyms": [],
+          "description": "刀具與工件或機台發生碰撞",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_203",
+          "canonical": "撞機",
+          "frequency": 19,
+          "frequency_pct": "1.0%",
+          "synonyms": [],
+          "description": "機台機械部分相互碰撞或卡住",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_204",
+          "canonical": "斷刀",
+          "frequency": 12,
+          "frequency_pct": "1.0%",
+          "synonyms": [],
+          "description": "刀具在加工過程中斷裂",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_205",
+          "canonical": "主軸異響",
+          "frequency": 32,
+          "frequency_pct": "1.7%",
+          "synonyms": ["異響", "异响"],
+          "_synonym_update": "v1.1: added 异响(3) from 2507-2512 review",
+          "description": "主軸運轉產生異常聲音",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_206",
+          "canonical": "主軸跳動",
+          "frequency": 8,
+          "frequency_pct": "0.7%",
+          "synonyms": ["軸向跳動", "刀摆跳动"],
+          "description": "主軸或刀具軸向/徑向跳動超差",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_207",
+          "canonical": "刀具損耗",
+          "frequency": 6,
+          "frequency_pct": "0.5%",
+          "synonyms": [],
+          "description": "刀具磨損達到更換週期",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        }
+      ]
+    },
+    "control_error": {
+      "category_name": "控制/誤差缺陷",
+      "category_pct": "8%",
+      "items": [
+        {
+          "id": "prob_301",
+          "canonical": "座標異常",
+          "frequency": 25,
+          "frequency_pct": "2.1%",
+          "synonyms": ["座標誤差"],
+          "description": "XYZ軸坐標偏差或異常定位",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_302",
+          "canonical": "聯動誤差",
+          "frequency": 15,
+          "frequency_pct": "1.3%",
+          "synonyms": ["聯動軌跡誤差"],
+          "description": "多軸聯動軌跡誤差（五軸插補誤差）",
+          "tier": 1,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "prob_303",
+          "canonical": "RTCP誤差",
+          "frequency": 7,
+          "frequency_pct": "0.6%",
+          "synonyms": ["YZA RTCP誤差"],
+          "description": "刀具中心點（RTCP）軌跡誤差",
+          "tier": 2,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "prob_304",
+          "canonical": "軸電控誤差",
+          "frequency": 3,
+          "frequency_pct": "0.3%",
+          "synonyms": ["A軸電控誤差"],
+          "description": "單一軸（通常A軸）的電控系統誤差",
+          "tier": 2,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "prob_305",
+          "canonical": "位置誤差",
+          "frequency": 5,
+          "frequency_pct": "0.4%",
+          "synonyms": ["換向時位置誤差", "啟停位置誤差"],
+          "description": "軸啟停或換向時位置定位誤差",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_306",
+          "canonical": "機構鏈誤差",
+          "frequency": 4,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "機械鏈傳、齒輪傳等導致的精度誤差",
+          "tier": 2,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "prob_307",
+          "canonical": "刀補異常",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "刀具長度/半徑補償參數設定錯誤",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"]
+        }
+      ]
+    },
+    "special_process": {
+      "category_name": "特殊工序缺陷",
+      "category_pct": "3%",
+      "items": [
+        {
+          "id": "prob_401",
+          "canonical": "攻牙異常",
+          "frequency": 22,
+          "frequency_pct": "1.8%",
+          "synonyms": ["亂牙"],
+          "description": "攻牙過程中螺紋製作異常或亂牙",
+          "tier": 1,
+          "machine_types": ["攻牙機", "CNC銑"]
+        },
+        {
+          "id": "prob_402",
+          "canonical": "飛車",
+          "frequency": 9,
+          "frequency_pct": "0.8%",
+          "synonyms": ["飛車/同期"],
+          "description": "複合加工時主軸與轉台同期失敗或滑牙",
+          "tier": 1,
+          "machine_types": ["複合機"]
+        },
+        {
+          "id": "prob_403",
+          "canonical": "車牙",
+          "frequency": 4,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "車削螺紋加工",
+          "tier": 2,
+          "machine_types": ["車床"]
+        },
+        {
+          "id": "prob_404",
+          "canonical": "切割誤差",
+          "frequency": 5,
+          "frequency_pct": "0.4%",
+          "synonyms": [],
+          "description": "雷射/特種加工切割精度誤差",
+          "tier": 2,
+          "machine_types": ["雷射", "電火花"]
+        }
+      ]
+    },
+    "control_functional": {
+      "category_name": "控制/功能缺陷",
+      "category_pct": "2%",
+      "items": [
+        {
+          "id": "prob_501",
+          "canonical": "堵轉",
+          "frequency": 14,
+          "frequency_pct": "1.2%",
+          "synonyms": ["堵轉/警報"],
+          "description": "主軸或伺服電動機過載停止或警報",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_502",
+          "canonical": "警報",
+          "frequency": 6,
+          "frequency_pct": "0.5%",
+          "synonyms": [],
+          "description": "機台控制系統警報（不含堵轉）",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_503",
+          "canonical": "訊號捕捉異常",
+          "frequency": 3,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "感測器/編碼器信號捕捉異常（電阻機特有）",
+          "tier": 2,
+          "machine_types": ["電阻機"]
+        }
+      ]
+    },
+    "other_quality": {
+      "category_name": "其他品質缺陷",
+      "category_pct": "10%",
+      "items": [
+        {
+          "id": "prob_601",
+          "canonical": "效率不足",
+          "frequency": 99,
+          "frequency_pct": "5.1%",
+          "synonyms": ["加工效率低", "加工效率慢", "加工時間長", "加工時間過久", "加工速度慢", "效率低", "加工时间慢", "加工效率低（对比三菱）", "加工效果差", "加工效果不良", "加工效果不佳"],
+          "_synonym_update": "v1.1: added 加工速度慢(16), 效率低(14), 加工时间慢(5), 加工效率低（对比三菱）(3), 加工效果不良(9), 加工效果不佳(5) from 2507-2512+2603 review",
+          "description": "加工效率低或周期過長",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_606",
+          "canonical": "波浪紋",
+          "frequency": 14,
+          "frequency_pct": "0.7%",
+          "synonyms": ["波浪纹", "水波紋", "水波纹"],
+          "description": "加工面呈波浪狀的週期性紋路缺陷",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review (14 occurrences)"
+        },
+        {
+          "id": "prob_607",
+          "canonical": "接刀痕",
+          "frequency": 10,
+          "frequency_pct": "0.5%",
+          "synonyms": ["進刀痕", "進退刀紋", "进退刀纹", "进刀痕", "拉刀痕"],
+          "description": "刀具進退刀或接刀路徑產生的痕跡",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review (接刀痕 10次; 進刀痕/進退刀紋 8次合計)"
+        },
+        {
+          "id": "prob_608",
+          "canonical": "明暗紋",
+          "frequency": 8,
+          "frequency_pct": "0.4%",
+          "synonyms": ["陰陽面"],
+          "description": "加工面存在明暗交替或陰陽面差異的表面缺陷",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review (8 occurrences)"
+        },
+        {
+          "id": "prob_609",
+          "canonical": "凹坑",
+          "frequency": 7,
+          "frequency_pct": "0.4%",
+          "synonyms": ["凹痕", "圓弧接直線凹坑", "麻点"],
+          "description": "加工面出現局部凹陷或坑洞",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review (凹坑 7次, 凹痕 2次)"
+        },
+        {
+          "id": "prob_610",
+          "canonical": "斷絲錐",
+          "frequency": 7,
+          "frequency_pct": "0.4%",
+          "synonyms": [],
+          "description": "攻牙過程中絲錐斷裂",
+          "tier": 2,
+          "machine_types": ["攻牙機", "CNC銑"],
+          "_added": "v1.1: new term from 2507-2512+2603 review (7 occurrences)"
+        },
+        {
+          "id": "prob_611",
+          "canonical": "毛刺",
+          "frequency": 3,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "加工後工件邊緣殘留毛刺",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review (3 occurrences)"
+        },
+        {
+          "id": "prob_612",
+          "canonical": "鋸齒痕",
+          "frequency": 2,
+          "frequency_pct": "0.1%",
+          "synonyms": ["魚鱗紋"],
+          "description": "加工面呈鋸齒狀或魚鱗狀紋路",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review"
+        },
+        {
+          "id": "prob_613",
+          "canonical": "斜紋",
+          "frequency": 3,
+          "frequency_pct": "0.2%",
+          "synonyms": ["橫紋"],
+          "description": "斜向或橫向紋路缺陷",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review"
+        },
+        {
+          "id": "prob_614",
+          "canonical": "孔位偏差",
+          "frequency": 2,
+          "frequency_pct": "0.1%",
+          "synonyms": ["孔位精度不良", "孔沿倒角", "擠孔"],
+          "description": "孔位置精度或孔徑不符要求",
+          "tier": 3,
+          "machine_types": ["CNC銑", "鑽孔機"],
+          "_added": "v1.1: new term from 2507-2512+2603 review"
+        },
+        {
+          "id": "prob_602",
+          "canonical": "平面不平",
+          "frequency": 6,
+          "frequency_pct": "0.5%",
+          "synonyms": [],
+          "description": "平面加工後不夠平整或平面度超差",
+          "tier": 2,
+          "machine_types": ["CNC銑"]
+        },
+        {
+          "id": "prob_603",
+          "canonical": "負載率飆升",
+          "frequency": 5,
+          "frequency_pct": "0.4%",
+          "synonyms": [],
+          "description": "主軸或進給軸負載率異常上升",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "prob_604",
+          "canonical": "良率不良",
+          "frequency": 3,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "特殊加工（如電阻機）製程良率低",
+          "tier": 2,
+          "machine_types": ["電阻機"]
+        },
+        {
+          "id": "prob_605",
+          "canonical": "轉角效果不良",
+          "frequency": 3,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "轉角銳邊或圓角尺寸不符要求",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        }
+      ]
+    }
+  },
+  "summary_by_category": {
+    "surface_finish": {
+      "total_terms": 11,
+      "total_frequency": 451,
+      "pct_of_total": "38%",
+      "recommendation": "Highest priority improvement area - focus on spindle balance, feed rate optimization, coolant strategy"
+    },
+    "precision_size": {
+      "total_terms": 5,
+      "total_frequency": 204,
+      "pct_of_total": "16%",
+      "recommendation": "Second priority - validate calibration, tool wear monitoring, fixturing stability"
+    },
+    "motion_mechanical": {
+      "total_terms": 7,
+      "total_frequency": 159,
+      "pct_of_total": "15%",
+      "recommendation": "Machine maintenance and bearing health monitoring"
+    },
+    "control_error": {
+      "total_terms": 7,
+      "total_frequency": 59,
+      "pct_of_total": "8%",
+      "recommendation": "CNC parameter tuning, servo calibration (5-axis focus)"
+    },
+    "special_process": {
+      "total_terms": 4,
+      "total_frequency": 40,
+      "pct_of_total": "3%",
+      "recommendation": "Process-specific training and parameter optimization"
+    },
+    "control_functional": {
+      "total_terms": 3,
+      "total_frequency": 23,
+      "pct_of_total": "2%",
+      "recommendation": "Electrical system inspection, sensor calibration"
+    },
+    "other_quality": {
+      "total_terms": 5,
+      "total_frequency": 45,
+      "pct_of_total": "10%",
+      "recommendation": "Efficiency analysis and process optimization"
+    }
+  },
+  "usage_guidelines": {
+    "for_agent_prompt": "Include this list in system instruction to prioritize using canonical terms. Allow synonyms to map automatically.",
+    "for_validation": "Use this list to normalize AI responses in parser.py and processor.py",
+    "for_audit": "Track unmapped values in taxonomy_audit.json monthly for governance review",
+    "tier_definition": {
+      "tier_1": "High-frequency (>30 occurrences) - must normalize immediately",
+      "tier_2": "Medium-frequency (5-30 occurrences) - should normalize and monitor",
+      "tier_3": "Low-frequency (<5 occurrences) - watch for growth, may add in Month 3"
+    }
+  }
+}

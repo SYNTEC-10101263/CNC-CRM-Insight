@@ -1,0 +1,731 @@
+{
+  "metadata": {
+    "version": "1.1",
+    "generated_from_response_files": "2025-01 to 2025-12, 2026-01 to 2026-03",
+    "total_records_analyzed": 1200,
+    "total_unique_artifacts_after_normalization": 51,
+    "last_updated": "2026-05-06",
+    "revision_notes": "v1.1: added synonyms from 2025-07 to 2025-12 and 2026-03 response review; promoted art_609(端面) to Tier 2; added 13 new items (鋁件, 曲面, 輪毂, TCP件, 探頭, 覚輪類等); updated synonym tables for art_201(葉輪)、art_301(主軸)、art_502(銅件)"
+  },
+  "normalization_rules": {
+    "note": "Artifacts are less prone to synonym variation; primarily simplified/traditional character unification",
+    "examples": ["铜件→銅件", "五轴机构链→五軸機構鏈"]
+  },
+  "categories": {
+    "generic_workpiece": {
+      "category_name": "通用工件/籠統工件",
+      "note": "Should be decomposed into more specific sub-categories in future revisions",
+      "items": [
+        {
+          "id": "art_001",
+          "canonical": "工件",
+          "frequency": 211,
+          "frequency_pct": "14.8%",
+          "synonyms": ["工件表面", "零件", "產品"],
+          "_synonym_update": "v1.1: added 零件(1), 產品(1); 工件表面(2) confirmed",
+          "description": "未分類或籠統的工件概稱（建議細分）",
+          "tier": 1,
+          "sub_category_suggestion": "Should split into 工件-旋轉體、工件-平面、工件-複雜型等",
+          "priority_for_refinement": "HIGH"
+        },
+        {
+          "id": "art_002",
+          "canonical": "平面",
+          "frequency": 43,
+          "frequency_pct": "3.0%",
+          "synonyms": ["平面圈紋", "D8平面"],
+          "_synonym_update": "v1.1: added D8平面(1) from 2507-2512 review",
+          "description": "平面工件或平面加工面",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_003",
+          "canonical": "底面",
+          "frequency": 10,
+          "frequency_pct": "0.8%",
+          "synonyms": ["工作台面"],
+          "description": "零件底面或機台工作台面",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        }
+      ]
+    },
+    "standard_components": {
+      "category_name": "標準零件",
+      "description": "Pre-defined or standard form factor parts",
+      "items": [
+        {
+          "id": "art_101",
+          "canonical": "S件",
+          "frequency": 161,
+          "frequency_pct": "11.3%",
+          "synonyms": ["S样件", "S件侧面", "S鍵", "標準樣件", "S型工件", "S型件"],
+          "_synonym_update": "v1.1: added S鍵(3), 標準樣件(2), S型工件(1), S型件(1) from 2507-2512+2603 review",
+          "description": "五軸標準樣件或五軸測試件",
+          "tier": 1,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_102",
+          "canonical": "方件",
+          "frequency": 24,
+          "frequency_pct": "1.7%",
+          "synonyms": ["五軸方", "五軸小方", "方型工件", "钆料方件"],
+          "_synonym_update": "v1.1: added 五軸方(3), 五軸小方(1), 方型工件(1), 钆料方件(1) from 2507-2512 review",
+          "description": "矩形或方形工件",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_103",
+          "canonical": "孔位",
+          "frequency": 5,
+          "frequency_pct": "0.4%",
+          "synonyms": [],
+          "description": "工件上的孔位特徵",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機", "鑽孔機"]
+        },
+        {
+          "id": "art_207",
+          "canonical": "音輪",
+          "frequency": 12,
+          "frequency_pct": "0.8%",
+          "synonyms": ["渦輪", "渦扇", "渦扇機", "3號渦輪", "1號渦輪", "4號渦輪"],
+          "description": "音輪、渦輪、渦扇等音輪機學零件",
+          "tier": 2,
+          "machine_types": ["五軸機", "CNC銑"],
+          "_added": "v1.1: new Tier 2 entry from 2507-2512+2603 review (渦輪 5+1+1+1=8次, 渦扇 5次)"
+        },
+        {
+          "id": "art_208",
+          "canonical": "曲面",
+          "frequency": 6,
+          "frequency_pct": "0.4%",
+          "synonyms": [],
+          "description": "三維曲面工件（不屬於球面或圓弧的曲面）",
+          "tier": 2,
+          "machine_types": ["五軸機", "CNC銑"],
+          "_added": "v1.1: new Tier 2 entry from 2507-2512+2603 review (6 occurrences)"
+        }
+      ]
+    },
+    "rotational_parts": {
+      "category_name": "旋轉/圓形零件",
+      "description": "Parts with rotational symmetry or circular features",
+      "items": [
+        {
+          "id": "art_201",
+          "canonical": "葉輪",
+          "frequency": 57,
+          "frequency_pct": "4.0%",
+          "synonyms": ["叶片", "叶輪", "叶輮", "葉輪葉片", "渦輪葉片", "小葉輪"],
+          "_synonym_update": "v1.1: added 叶輪(3), 叶輮(3+5=8), 葉輪葉片(1), 渦輪葉片(1), 小葉輪(1) from 2507-2512+2603 review",
+          "description": "泵或風機的葉輪（含葉片）",
+          "tier": 1,
+          "machine_types": ["五軸機", "CNC銑"]
+        },
+        {
+          "id": "art_202",
+          "canonical": "齒輪",
+          "frequency": 15,
+          "frequency_pct": "1.3%",
+          "synonyms": [],
+          "description": "齒輪類圓形零件",
+          "tier": 2,
+          "machine_types": ["五軸機", "CNC銑"]
+        },
+        {
+          "id": "art_203",
+          "canonical": "球面",
+          "frequency": 29,
+          "frequency_pct": "2.0%",
+          "synonyms": ["圆面", "圓面", "半球面", "球形工件", "半球形圓不锈钉件"],
+          "_synonym_update": "v1.1: added 半球面(1), 球形工件(1), 半球形圓不锈钉件(1) from 2507-2512 review",
+          "description": "球面或球形工件",
+          "tier": 1,
+          "machine_types": ["五軸機", "CNC銑"]
+        },
+        {
+          "id": "art_204",
+          "canonical": "圓弧產品",
+          "frequency": 35,
+          "frequency_pct": "2.5%",
+          "synonyms": ["圓弧", "圆弧", "弧形", "圓弧面", "弧面", "圓弧工件", "圓弧處"],
+          "_synonym_update": "v1.1: added 圓弧面(5), 弧面(2), 圓弧工件(3), 圓弧處(1) from 2507-2512+2603 review",
+          "description": "圓弧面或曲面工件",
+          "tier": 1,
+          "machine_types": ["五軸機", "CNC銑"]
+        },
+        {
+          "id": "art_205",
+          "canonical": "軸",
+          "frequency": 6,
+          "frequency_pct": "0.5%",
+          "synonyms": [],
+          "description": "旋轉軸類零件（籠統）",
+          "tier": 2,
+          "machine_types": ["車床", "CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_206",
+          "canonical": "銅工小圓弧",
+          "frequency": 4,
+          "frequency_pct": "0.3%",
+          "synonyms": ["銅工小圓弧", "銅件端面"],
+          "_synonym_update": "v1.1: added 銅件端面(1) from 2507-2512 review",
+          "description": "銅材小圓弧工件（專用零件）",
+          "tier": 2,
+          "machine_types": ["五軸機"]
+        }
+      ]
+    },
+    "machine_components": {
+      "category_name": "機台系統零件",
+      "description": "Machine system components (spindles, axes, tables, etc.)",
+      "items": [
+        {
+          "id": "art_301",
+          "canonical": "主軸",
+          "frequency": 74,
+          "frequency_pct": "5.2%",
+          "synonyms": ["主轴", "機械主軸機台"],
+          "_synonym_update": "v1.1: 機械主軸機台 confirmed (1) from 2507-2512",
+          "description": "主軸組件或主軸系統",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_302",
+          "canonical": "機台",
+          "frequency": 58,
+          "frequency_pct": "4.9%",
+          "synonyms": [],
+          "description": "機台整體或機台結構",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_303",
+          "canonical": "A軸",
+          "frequency": 48,
+          "frequency_pct": "4.0%",
+          "synonyms": [],
+          "description": "A軸（旋轉軸）系統",
+          "tier": 1,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_304",
+          "canonical": "Z軸",
+          "frequency": 45,
+          "frequency_pct": "3.8%",
+          "synonyms": [],
+          "description": "Z軸（主進給軸）系統",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_305",
+          "canonical": "X軸",
+          "frequency": 13,
+          "frequency_pct": "1.1%",
+          "synonyms": [],
+          "description": "X軸進給系統",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_306",
+          "canonical": "Y軸",
+          "frequency": 12,
+          "frequency_pct": "1.0%",
+          "synonyms": [],
+          "description": "Y軸進給系統",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_307",
+          "canonical": "導套",
+          "frequency": 35,
+          "frequency_pct": "3.0%",
+          "synonyms": ["导套"],
+          "description": "主軸導套或線性導軌組件",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_308",
+          "canonical": "轉台",
+          "frequency": 9,
+          "frequency_pct": "0.8%",
+          "synonyms": [],
+          "description": "旋轉工作台或轉盤",
+          "tier": 2,
+          "machine_types": ["五軸機", "複合機"]
+        },
+        {
+          "id": "art_309",
+          "canonical": "主軸耦合",
+          "frequency": 3,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "主軸與轉台耦合機制",
+          "tier": 3,
+          "machine_types": ["複合機"]
+        },
+        {
+          "id": "art_310",
+          "canonical": "回轉中心",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "旋轉中心點或軸心",
+          "tier": 3,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_311",
+          "canonical": "五軸機構鏈",
+          "frequency": 4,
+          "frequency_pct": "0.3%",
+          "synonyms": ["五轴机构链"],
+          "description": "五軸聯動機械結構",
+          "tier": 2,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_312",
+          "canonical": "TCP件",
+          "frequency": 4,
+          "frequency_pct": "0.3%",
+          "synonyms": ["TCP標定件"],
+          "description": "TCP（Tool Center Point）標定用樣件",
+          "tier": 2,
+          "machine_types": ["五軸機"],
+          "_added": "v1.1: new Tier 2 entry from 2507-2512+2603 review (4 occurrences)"
+        },
+        {
+          "id": "art_313",
+          "canonical": "探頭",
+          "frequency": 3,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "量測探頭或刻點工具（量測類）",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new entry from 2507-2512 review (3 occurrences)"
+        },
+        {
+          "id": "art_314",
+          "canonical": "絞杆",
+          "frequency": 2,
+          "frequency_pct": "0.1%",
+          "synonyms": [],
+          "description": "滞珠絞杆機構件",
+          "tier": 3,
+          "machine_types": ["CNC銑"],
+          "_added": "v1.1: new entry from 2507-2512+2603 review"
+        }
+      ]
+    },
+    "tooling_fixtures": {
+      "category_name": "刀具/夾治具",
+      "description": "Cutting tools and work-holding devices",
+      "items": [
+        {
+          "id": "art_401",
+          "canonical": "刀具",
+          "frequency": 19,
+          "frequency_pct": "1.6%",
+          "synonyms": ["刀头"],
+          "description": "切削刀具（籠統）",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_402",
+          "canonical": "夾治具",
+          "frequency": 22,
+          "frequency_pct": "1.9%",
+          "synonyms": ["夹治具"],
+          "description": "工件夾持裝置或治具",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_403",
+          "canonical": "模具",
+          "frequency": 18,
+          "frequency_pct": "1.5%",
+          "synonyms": [],
+          "description": "成形模具（射出或鍛造）",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_404",
+          "canonical": "槽刀",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "開槽用切削刀具",
+          "tier": 3,
+          "machine_types": ["CNC銑"]
+        },
+        {
+          "id": "art_405",
+          "canonical": "U鑽",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": ["U钻"],
+          "description": "U形鑽孔刀具",
+          "tier": 3,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_406",
+          "canonical": "內孔刀",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": ["内孔刀"],
+          "description": "內孔加工切削刀具",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"]
+        }
+      ]
+    },
+    "material_form": {
+      "category_name": "材料/毛坯形式",
+      "description": "Raw material or workpiece form",
+      "items": [
+        {
+          "id": "art_501",
+          "canonical": "板材",
+          "frequency": 3,
+          "frequency_pct": "0.3%",
+          "synonyms": ["金属板"],
+          "description": "薄板材或板坯",
+          "tier": 2,
+          "machine_types": ["CNC銑", "雷射"]
+        },
+        {
+          "id": "art_502",
+          "canonical": "銅件",
+          "frequency": 11,
+          "frequency_pct": "0.8%",
+          "synonyms": ["銅件", "銅工件", "銅公", "銅公件"],
+          "_synonym_update": "v1.1: added 銅公(3), 銅公件(1) from 2507-2512+2603 review",
+          "description": "銅質零件或銅毛坯",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_503",          "canonical": "鋁件",
+          "frequency": 6,
+          "frequency_pct": "0.4%",
+          "synonyms": ["铝件", "铝块", "铝工件"],
+          "description": "鋁材鳥件或鋁茈块",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: new Tier 2 from 2507-2512+2603 review (5 occurrences)"
+        },
+        {
+          "id": "art_504",          "canonical": "電阻",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "電阻機加工用電阻焊工件",
+          "tier": 3,
+          "machine_types": ["電阻機"]
+        }
+      ]
+    },
+    "surface_feature": {
+      "category_name": "表面特徵/加工特徵",
+      "description": "Specific surface features or machining requirements",
+      "items": [
+        {
+          "id": "art_601",
+          "canonical": "表面",
+          "frequency": 8,
+          "frequency_pct": "0.7%",
+          "synonyms": ["工件表面", "表面质量"],
+          "description": "籠統的表面或表面品質",
+          "tier": 2,
+          "machine_types": ["所有"],
+          "priority_for_refinement": "MEDIUM"
+        },
+        {
+          "id": "art_602",
+          "canonical": "中框",
+          "frequency": 7,
+          "frequency_pct": "0.6%",
+          "synonyms": [],
+          "description": "中等尺寸的方形框架零件",
+          "tier": 2,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_603",
+          "canonical": "方盒",
+          "frequency": 4,
+          "frequency_pct": "0.3%",
+          "synonyms": [],
+          "description": "矩形盒狀零件",
+          "tier": 3,
+          "machine_types": ["CNC銑"]
+        },
+        {
+          "id": "art_604",
+          "canonical": "工件尺寸",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": [],
+          "description": "工件尺寸測量參考",
+          "tier": 3,
+          "machine_types": ["測量"]
+        },
+        {
+          "id": "art_605",
+          "canonical": "牙孔",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": [],
+          "description": "螺紋孔加工",
+          "tier": 3,
+          "machine_types": ["CNC銑"]
+        },
+        {
+          "id": "art_606",
+          "canonical": "內孔倒角",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": ["内孔倒角"],
+          "description": "內孔邊緣倒角加工",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_607",
+          "canonical": "圓側壁",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": ["圆侧壁"],
+          "description": "圓柱面側壁加工",
+          "tier": 3,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_608",
+          "canonical": "外圓",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": ["外圆"],
+          "description": "外圓面加工",
+          "tier": 3,
+          "machine_types": ["車床", "五軸機"]
+        },
+        {
+          "id": "art_609",
+          "canonical": "端面",
+          "frequency": 8,
+          "frequency_pct": "0.6%",
+          "synonyms": ["工件端面"],
+          "description": "軸類或圓形鈃件的端面",
+          "tier": 2,
+          "machine_types": ["車床", "CNC銑"],
+          "_tier_update": "v1.1: promoted Tier 3→2 (6次 from 2507-2512+2603); added 工件端面 synonym"
+        }
+      ]
+    },
+    "specialty_assemblies": {
+      "category_name": "特殊組件/系統",
+      "description": "Complex assemblies or system components",
+      "items": [
+        {
+          "id": "art_701",
+          "canonical": "工作台面",
+          "frequency": 20,
+          "frequency_pct": "1.7%",
+          "synonyms": ["工作台"],
+          "description": "機台工作台或夾持面",
+          "tier": 1,
+          "machine_types": ["CNC銑", "五軸機"]
+        },
+        {
+          "id": "art_702",
+          "canonical": "液冷接頭",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": ["液冷接头"],
+          "description": "液體冷卻系統接頭（熱管理）",
+          "tier": 3,
+          "machine_types": ["特殊應用"]
+        },
+        {
+          "id": "art_703",
+          "canonical": "大臂",
+          "frequency": 2,
+          "frequency_pct": "0.2%",
+          "synonyms": [],
+          "description": "機械臂或懸臂結構",
+          "tier": 3,
+          "machine_types": ["複合機"]
+        },
+        {
+          "id": "art_704",
+          "canonical": "繞圓",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": [],
+          "description": "圓周路徑加工或檢驗",
+          "tier": 3,
+          "machine_types": ["五軸機"]
+        },
+        {
+          "id": "art_705",
+          "canonical": "標準球",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": [],
+          "description": "校驗用標準球（精度檢驗）",
+          "tier": 3,
+          "machine_types": ["校驗"]
+        },
+        {
+          "id": "art_706",
+          "canonical": "樣品",
+          "frequency": 1,
+          "frequency_pct": "0.1%",
+          "synonyms": [],
+          "description": "試製或樣品零件",
+          "tier": 3,
+          "machine_types": ["所有"]
+        }
+      ]    },
+    "consumer_products": {
+      "category_name": "3C/消費品專用鈃件",
+      "description": "Consumer electronics and consumer product-specific workpieces (3C, wearables, optics, etc.)",
+      "_added": "v1.1: new category from 2507-2512+2603 review",
+      "items": [
+        {
+          "id": "art_801",
+          "canonical": "3C產品",
+          "frequency": 3,
+          "frequency_pct": "0.2%",
+          "synonyms": ["手機殼", "手机壳", "手機邊框", "中框", "筆電外殼", "3C產品"],
+          "description": "3C技3C專用鈃件（手機殼、手機邊框、筆電外殼等）",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: consolidated consumer phone/laptop shells"
+        },
+        {
+          "id": "art_802",
+          "canonical": "耳機件",
+          "frequency": 3,
+          "frequency_pct": "0.2%",
+          "synonyms": ["耳機外殼", "耳機殼", "耳機膜", "無線耳機外殼"],
+          "description": "耳機外殼及雸件鈃件",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1: grouped earphone/earbuds workpieces"
+        },
+        {
+          "id": "art_803",
+          "canonical": "主表殼",
+          "frequency": 2,
+          "frequency_pct": "0.1%",
+          "synonyms": ["表殼", "手表表殼", "手表框"],
+          "description": "手表殼類鈃件",
+          "tier": 3,
+          "machine_types": ["CNC銑", "五軸機"],
+          "_added": "v1.1"
+        },
+        {
+          "id": "art_804",
+          "canonical": "輪毂",
+          "frequency": 5,
+          "frequency_pct": "0.4%",
+          "synonyms": ["輪毂", "轮毂"],
+          "description": "輪毂類圓形鈃件",
+          "tier": 2,
+          "machine_types": ["五軸機", "CNC銑"],
+          "_added": "v1.1: new Tier 2 from 2507-2512+2603 review (5 occurrences)"
+        }
+      ]    }
+  },
+  "summary_by_category": {
+    "generic_workpiece": {
+      "total_terms": 3,
+      "total_frequency": 222,
+      "pct_of_total": "18.7%",
+      "note": "Highest priority for decomposition - too generic, needs sub-category creation"
+    },
+    "standard_components": {
+      "total_terms": 3,
+      "total_frequency": 116,
+      "pct_of_total": "9.8%"
+    },
+    "rotational_parts": {
+      "total_terms": 6,
+      "total_frequency": 91,
+      "pct_of_total": "7.7%"
+    },
+    "machine_components": {
+      "total_terms": 11,
+      "total_frequency": 325,
+      "pct_of_total": "27.4%",
+      "note": "Second highest - reflects 5-axis machine proliferation in recent months"
+    },
+    "tooling_fixtures": {
+      "total_terms": 6,
+      "total_frequency": 65,
+      "pct_of_total": "5.5%"
+    },
+    "material_form": {
+      "total_terms": 3,
+      "total_frequency": 10,
+      "pct_of_total": "0.8%"
+    },
+    "surface_feature": {
+      "total_terms": 9,
+      "total_frequency": 28,
+      "pct_of_total": "2.4%"
+    },
+    "specialty_assemblies": {
+      "total_terms": 6,
+      "total_frequency": 28,
+      "pct_of_total": "2.4%"
+    }
+  },
+  "key_observations": {
+    "generic_terms_overuse": {
+      "description": "15.2% labeled as generic '工件' - should decompose into sub-categories",
+      "recommendation": "Future taxonomy v1.1: Split 工件 into: 工件-旋轉體、工件-平面、工件-複雜型、工件-標準件"
+    },
+    "machine_system_focus": {
+      "description": "27.4% of mentions relate to machine axes/spindle/structure",
+      "implication": "Reflects increasing shift toward 5-axis/complex multi-axis applications (note 2025-04+ new terms)"
+    },
+    "tier_distribution": {
+      "tier_1_frequency": "Over 800 mentions (68%)",
+      "tier_2_frequency": "200-300 mentions (20%)",
+      "tier_3_frequency": "<50 mentions (4%)",
+      "recommendation": "Focus taxonomy management on Tier 1 and monitor Tier 3 for promotion"
+    }
+  },
+  "usage_guidelines": {
+    "for_agent_prompt": "Include canonical forms and machine-type mappings. Agent should prioritize terms at Tier 1, suggest closest Tier 1 if exact match not found.",
+    "for_validation": "Use for normalizing 問題工件 field in response parsing (parser.py and processor.py)",
+    "for_audit": "Track any artifact mention outside this list in taxonomy_audit.json for Tier 3 promotion or new category creation",
+    "future_refinement": {
+      "priority_1": "Decompose generic '工件' into 5-6 specific sub-categories",
+      "priority_2": "Combine '底面'+'工作台面'+'平面' into unified '平面工件' category",
+      "priority_3": "Create 'special_applications' category for laser, e-resistance, electrode discharge machines",
+      "timeline": "v1.1 (Month 2-3 of 2026), v1.2 (Month 4-6 of 2026)"
+    }
+  }
+}
